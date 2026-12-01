@@ -1,0 +1,55 @@
+/*!******************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[5].use[3]!./app/components/Wordmark.module.css ***!
+  \******************************************************************************************************************************************************************************************************************************************************************************/
+.Wordmark_wordmark__FFak4 {
+  display: inline;
+  color: var(--ink);
+  font-weight: 750;
+  letter-spacing: -0.055em;
+  white-space: nowrap;
+}
+
+.Wordmark_dot__7WioB { color: var(--coral); }
+.Wordmark_ai__tZGds { color: var(--teal); font-weight: 450; }
+
+/*!****************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[5].use[3]!./app/components/security-challenge.module.css ***!
+  \****************************************************************************************************************************************************************************************************************************************************************************************/
+.security-challenge_dialog___17c0 { margin:auto; padding:28px; width:min(460px,calc(100vw - 32px)); border:1px solid #dce8df; border-radius:16px; color:#244938; background:white; }
+.security-challenge_dialog___17c0::-webkit-backdrop { background:#173a2b66; }
+.security-challenge_dialog___17c0::backdrop { background:#173a2b66; }
+.security-challenge_dialog___17c0 h2 { font-size:21px; margin:0 0 14px; }
+.security-challenge_dialog___17c0 p { font-size:13px; line-height:1.8; margin:10px 0 20px; color:#587263; }
+.security-challenge_widget__RYDTK { min-height:70px; margin:20px 0; }
+.security-challenge_buttons__zRbTZ { display:flex; flex-wrap:wrap; gap:10px; margin:20px 0; }
+.security-challenge_buttons__zRbTZ button { border:1px solid #dce8df; border-radius:8px; padding:11px 14px; cursor:pointer; background:white; color:#244938; }
+.security-challenge_buttons__zRbTZ button:last-child { background:#087b72; color:white; border-color:#087b72; }
+.security-challenge_buttons__zRbTZ button:disabled { opacity:.5; cursor:default; }
+.security-challenge_dialog___17c0 small { font-size:11px; line-height:1.8; color:#718778; }
+
+/*!***************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[14].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[14].oneOf[5].use[3]!./app/components/feedback-controls.module.css ***!
+  \***************************************************************************************************************************************************************************************************************************************************************************************/
+.feedback-controls_form__b2UJ_ { margin-top: 12px; padding: 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-muted); }
+.feedback-controls_form__b2UJ_ fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.feedback-controls_form__b2UJ_ legend { padding: 0; font-size: 13px; font-weight: 750; color: var(--teal-dark); }
+.feedback-controls_reasons__KVBJX { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+.feedback-controls_reasons__KVBJX label { display: flex; align-items: center; gap: 7px; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; font-size: 12px; cursor: pointer; }
+.feedback-controls_reasons__KVBJX label.feedback-controls_selected__DnLn8 { border-color: var(--teal); background: var(--teal-soft); }
+.feedback-controls_reasons__KVBJX input { accent-color: var(--teal); }
+.feedback-controls_nameLabel__tjjl7 { display: block; margin-bottom: 8px; font-size: 12px; font-weight: 700; }
+.feedback-controls_nameLabel__tjjl7 span { font-weight: 400; color: var(--muted); }
+.feedback-controls_name__kmLge,.feedback-controls_comment__jW9Rw { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: inherit; font: inherit; font-size: 14px; }
+.feedback-controls_comment__jW9Rw { display: block; min-height: 64px; resize: vertical; margin-bottom: 12px; line-height: 1.5; }
+.feedback-controls_actions__B8Tt7 { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.feedback-controls_actions__B8Tt7 button { padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--teal-dark); font: inherit; font-size: 12px; cursor: pointer; }
+.feedback-controls_actions__B8Tt7 .feedback-controls_nameToggle__9XXci { margin-right: auto; padding: 6px 0; border: 0; background: transparent; }
+.feedback-controls_nameToggle__9XXci span { color: var(--muted); font-size: 10px; }
+.feedback-controls_actions__B8Tt7 button[type="submit"] { border-color: var(--teal); background: var(--teal); color: #fff; }
+.feedback-controls_actions__B8Tt7 button:disabled { opacity: .5; cursor: default; }
+.feedback-controls_form__b2UJ_ :focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+.feedback-controls_error__LPPVj { margin-top: 10px; color: #a33329; font-size: 12px; line-height: 1.6; }
+.feedback-controls_correction__gqV7A { border-top: 1px solid var(--line); padding-top: 14px; margin-top: 14px; }
+.feedback-controls_hint__kkVQQ { color: var(--muted); font-size: 12px; line-height: 1.6; margin: 8px 0 12px; }
+@media (max-width: 600px) { .feedback-controls_actions__B8Tt7 button { min-height: 42px; } }
+

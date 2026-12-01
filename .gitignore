@@ -1,0 +1,52 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# Ortam değişkenleri (API anahtarları burada — asla commit etme)
+.env
+*.env
+!.env.example
+
+# Veri ve modeller
+data/raw/
+data/processed/
+data/chroma/
+data/logs/
+data/*.db
+*.faiss
+*.bin
+models/
+
+# Sunucudaki model önbelleği, Linux paketleri ve aktarım manifesti
+/.cache/
+/runtime/
+/data/data-manifest.json
+
+# Node / Next.js
+node_modules/
+.next/
+.next-build/
+out/
+dist/
+.env*.local
+next-env.d.ts
+*.tsbuildinfo
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Loglar
+*.log
+
+# Claude yerel ayarları
+.claude/settings.local.json
+
+# Tarama yan ürünleri
+data/sitemap*.json
+data/raw_excluded/

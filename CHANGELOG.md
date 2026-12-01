@@ -1,0 +1,130 @@
+# Sürüm geçmişi
+
+Sürümler `MAJOR.MINOR.PATCH` biçiminde tutulur. Yeni özellikler MINOR,
+uyumlu hata düzeltmeleri PATCH, kırıcı değişiklikler MAJOR artırır.
+`0.x.y` geliştirme aşamasını belirtir. Ana kaynak kökteki `VERSION` dosyasıdır;
+frontend paket ve kilit dosyasının sürümleri onunla birlikte güncellenir.
+Git sürüm etiketleri `vMAJOR.MINOR.PATCH` biçimindedir.
+
+## 0.4.1 — 2026-11-04
+
+- Pazar 02.00 Bişkek saatinde haftalık, bağımsız ve şifreli tam Drive yedeği.
+- Yeni paketin boyutu/MD5 değeri doğrulanınca eski BAKAI Drive paketleri çöp
+  kutusuna taşınır; sunucudaki geçici arşivler kaldırılır. Başarısız aktarımlar
+  en fazla tek tam yerel paket bırakır; son geçerli Drive yedeği korunur.
+- Gecikme alarmı haftalık takvime göre 192 saat; yönetim panelinde saklama
+  politikası ve doğru çalışma saati gösterilir.
+
+Doğrulama: boyut/hash hatasında eski Drive yedeğinin korunması, başarısız
+tekrarlarda tek yerel tam paket, doğrulama sonrası temizlik ve haftalık alarm
+sınırı regresyonları; backend testleri ve arayüz üretim derlemesi.
+
+## 0.4.0 — 2026-10-18
+
+- Kaynak, alternatif soru, kontrol/geçerlilik tarihi, sürüm ve onay içeren hazır
+  cevap yönetimi. Yalnız onaylı, geçerli ve tam eşleşen bağımsız sorular LLM
+  çağrısı olmadan cevaplanır; sohbet devamında kaynak araması korunur.
+- Olumsuz geri bildirimde isteğe bağlı düzeltme, açık soru ve resmî kaynak.
+  Öneri ve soru-cevap taslağı atomik kaydedilir; özgün yanıt ve bağlam saklanır.
+- Golden dataset panelinde karşılaştırma, taslak inceleme ve yalnız onaylı
+  kayıtların geliştirme seti olarak JSONL dışa aktarımı.
+- IP/global dakika, saat, 24 saat ve eşzamanlılık sınırlarının panelden kalıcı,
+  anında güncellenmesi. Sayaçlar/çalışan işler korunur; sürüm ve denetim kaydı.
+- Önceki v0.3.3 karakter düzeltmesi, geri bildirim/IP ve canlı aşamalar korunur.
+
+Doğrulama: 205 backend testi, üretim derlemesi; gerçek tarayıcıda düzeltme,
+taslak/onay/JSONL/arşiv ve sınır güncelleme/yenileme akışı. Yayında Linux
+regresyonları, veritabanı geçişi ve API/arayüz sürüm eşleşmesi ayrıca denetlenir.
+
+## 0.3.3 — 2026-10-18
+
+- Öğrenci el kitabı PDF başlığındaki `Tьrkiye` / `Ьniversitesi` yazımı,
+  Türkçe karakterlerle düzeltilir.
+- Yeni belge metinleri ve başlıkları ile mevcut indeksin hibrit/vektör arama
+  sonuçları temizlenir; prompt, kaynak alıntısı ve kaynak kartına doğru ad taşınır.
+- Kırgızca/Rusça içerikteki geçerli Kiril harfleri ve belge adresleri korunur.
+
+Doğrulama: altı karakter bozulması regresyon testi; kaynak PDF metadatasında
+hatanın doğrulanması ve tüm backend testleri. Yeniden indeksleme gerekmez.
+
+## 0.3.2 — 2026-10-18
+
+- Olumsuz geri bildirimde üç temel neden ve Diğer; Diğer seçeneğinde açıklama,
+  isteğe bağlı ad alanı için İsim ekle bağlantısı.
+- Admin sorgu listesi ve ayrıntısında güvenilir istemci IP adresi, geri bildirim
+  nedeni, açıklaması ve isteğe bağlı ad. Eski kayıtlar korunur.
+- JSON ve canlı akışta istemci IP bağlamı; sahte proxy başlıklarına karşı
+  güvenilir vekil kontrolü.
+
+Doğrulama: 171 backend testi, üretim derlemesi, HTTPS kontrolleri ve gerçek
+tarayıcıda geri bildirim kaydı/admin ayrıntıları.
+
+## 0.3.1 — 2026-10-01
+
+- Kaynaklı cevabın sonunda "Ayrıntılar için … belgesini okuyabilirsiniz"
+  yönlendirmesi ve tıklanabilir gerçek belge adresi.
+- Adres ilk kaynak dosyasının tarama haritasındaki kaydından alınır; adres veya
+  PDF sayfası üretilmez. Haritası olmayan kaynak ve bilgi bulunamayan yanıt için
+  bağlantı eklenmez.
+
+Doğrulama: 90 backend testi; canlı ders saydırma cevabının sonunda doğru PDF
+bağlantısı, API ve arayüzde 0.3.1 sürümü.
+
+## 0.3.0 — 2026-10-01
+
+- DomainRAG yönteminin Türkçe KTMÜ uyarlaması: 106 geliştirme senaryosu ve
+  21 kaynak sayfa/bölümü; soru/cevap/kaynak/geçmiş alanları ve izlenebilir hash'ler.
+- Sohbet, yapılandırılmış bilgi, sadakat, gürültü, güncellik ve çoklu belge pilotları.
+- Paket üretimi, kaynak doğrulama, canlı erişim ölçümü ve mevcut model karşılaştırma
+  aracına sabit bağlam hazırlama komutları.
+- Taslak etiketleri korunur; referans cevaplar prompt'a, train/saklı test kayıtları
+  geliştirme paketine veya soru-cevaplar üretim indeksine taşınmaz.
+
+Doğrulama: 87 backend testi ve ham kaynak hash kontrolü. 94 cevaplanabilir
+geliştirme sorgusunda en az bir alıntı ilk 5'te 69/94, bütün alıntılar 58/94.
+Altı Qwen sabit bağlam deneyi tamamlandı; yanlış şart/istisna aktarımı bulguları
+`docs/evaluation/domainrag-tr-v1/` altında kaydedildi. Bunlar gold doğruluk skoru değildir.
+
+## 0.2.2 — 2026-10-01
+
+- Yanıtın kısa sonucundan sonra temel şartları ayrı maddelerde sun.
+- Süre, asgari not, kredi/AKTS sınırı, içerik uygunluğu ve gerekli belgelerin
+  kritik değerlerini kalın vurgula; şartları parantez içine gömme.
+- Kaynaktaki alt/üst sınırların yönünü ve ilgili koşulları koruma talimatı eklendi.
+- Süre, asgari harf notu ve oranlar mevcut cevap metninden otomatik kalınlaştırılır;
+  sayı/hüküm değiştirilmez, mevcut Markdown ve bağlantılar korunur.
+
+Doğrulama: 78 backend testi; canlı iki ders saydırma cevabında süre/not vurgusu
+ve maddeli sunum, API/arayüz 0.2.2. Bir takip cevabında 1/3 şartı eksildi;
+vurgu adımı eksik hükmü geri getirmez. Ayrıntılar `docs/answer-presentation.md`.
+
+## 0.2.1 — 2026-10-01
+
+- Öğrenim düzeyi belirsizken önce ilgili hükmün kısa, tam ilk cümlesini
+  kaynak başlığı, madde ve kapsamıyla göster; ardından öğrenim düzeyini sor.
+- Başlık soru terimleriyle eşleşmiyorsa, cümle kesilmiş/uzunsa veya sayısal
+  şart içeriyorsa ön cevap vermeden açıklama iste. Alıntı için LLM çağrısı yapılmaz.
+- Kısa düzey seçimi, ön cevapla birlikte de ilk kullanıcı sorusunu korur.
+
+Doğrulama: 75 backend testi; iki genel ders saydırma sorusunda Madde 25
+ön cevabı ve lisans takip sorusunda doğru kaynak; API/arayüz sürümü 0.2.1.
+Koşulların eksiksiz aktarılması henüz garanti edilmez.
+
+## 0.2.0 — 2026-10-01
+
+- Aynı sohbet içinde son altı turdan bağlam çözümü, tarayıcı geçmişi ve yeni sohbet.
+- LaBSE + BM25 hibrit erişim, Türkçe önekler ve aynı metinlerin tekilleştirilmesi.
+- Öğrenim düzeyi belirsizliğinde kapsam açıklaması ve kısa kapsam seçiminin ilk soruyla birleştirilmesi.
+- Kesilmiş kaynak parçalarının komşularla tamamlanması.
+- Ders saydırma regresyonları, RAG/model ölçümleri ve üniversite veri kümesi araştırması.
+- Uygulama adının altında sürüm gösterimi; API ve arayüzün ortak sürüm kaynağı.
+
+Doğrulama: 69 backend testi; ders saydırma için 8/8 hedef ilk beşte.
+90 geliştirme sorgusunda hedef alıntı erişimi 27/90 → 65/90.
+Bu ölçümler insan onaylı cevap doğruluğu değildir; üretimde koşul eksiltme kusurları sürer.
+
+## 0.1.0 — önceki geliştirme sürümü
+
+- Kaynak gösteren kurumsal soru-cevap API'si ve Next.js arayüzü.
+- ChromaDB/LaBSE erişimi, yerel Qwen3.5 9B ve Turkish-Gemma karşılaştırmaları.
+- Aday öğrenci rehberi ve kaynak bağlı değerlendirme taslakları.
