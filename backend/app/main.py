@@ -14,8 +14,9 @@ from threading import Event, Thread
 import time
 from contextlib import suppress
 from contextlib import asynccontextmanager
+from datetime import date
 
-from fastapi import Depends, FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Query, Request, Response
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 from starlette.concurrency import run_in_threadpool
@@ -207,6 +208,26 @@ def monitor_metrics(request: Request, days: int = 7, _user: str = Depends(monito
     result['protection'] = request.app.state.abuse.snapshot(days)
     result['alerts'] = alerts.snapshot(settings)
     return result
+
+
+@app.get('/monitor/queries')
+def monitor_query_history(
+    page: int = Query(1, ge=1),
+    page_size: int = Query(25, ge=1, le=100),
+    search: str = Query('', max_length=200),
+    start_date: date | None = None,
+    end_date: date | None = None,
+    _user: str = Depends(monitor_auth.require_monitor),
+) -> dict:
+    if start_date and end_date and start_date > end_date:
+        raise HTTPException(422, 'Başlangıç tarihi bitiş tarihinden sonra olamaz.')
+    if end_date == date.max:
+        raise HTTPException(422, 'Bitiş tarihi 9999-12-31 tarihinden önce olmalıdır.')
+    if start_date == date.min or end_date == date.min:
+        raise HTTPException(422, 'Tarih 0001-01-01 tarihinden sonra olmalıdır.')
+    if search.strip() and not settings.monitor_show_query_details:
+        raise HTTPException(403, 'Soru içeriğinde arama için sorgu ayrıntıları açık olmalıdır.')
+    return monitoring.query_history(page, page_size, search.strip(), start_date, end_date)
 
 
 @app.get('/monitor/queries/{query_id}')

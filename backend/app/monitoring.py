@@ -7,7 +7,8 @@ import os
 import shutil
 import sqlite3
 import time
-from datetime import datetime, timedelta, timezone
+import unicodedata
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -259,6 +260,54 @@ def metrics(days: int) -> dict:
         'recent_queries': recent, 'recent_errors': error_rows,
         'details_enabled': settings.monitor_show_query_details,
     }
+
+
+def query_history(page: int, page_size: int, search: str = '',
+                  start_date: date | None = None, end_date: date | None = None) -> dict:
+    """Tüm arşivden yalnız istenen sayfayı okur; tarih sınırları Bişkek günleridir."""
+    conditions, parameters = [], []
+    zone = ZoneInfo('Asia/Bishkek')
+    for boundary, operator, next_day in ((start_date, '>=', False), (end_date, '<', True)):
+        if boundary:
+            midnight = datetime.combine(boundary, datetime.min.time(), tzinfo=zone)
+            if next_day:
+                midnight += timedelta(days=1)
+            conditions.append(f'ts {operator} ?')
+            parameters.append(midnight.astimezone(timezone.utc).isoformat())
+
+    def fold(value):
+        return unicodedata.normalize('NFC', value or '').translate(str.maketrans('Iİ', 'ıi')).casefold()
+
+    if search:
+        # instr ile %, _ ve tırnaklar da düz metin olarak aranır.
+        conditions.append('(instr(tr_fold(question), ?) > 0 OR instr(tr_fold(answer), ?) > 0 '
+                          'OR instr(tr_fold(client_ip), ?) > 0)')
+        parameters.extend([fold(search)] * 3)
+    where = ' WHERE ' + ' AND '.join(conditions) if conditions else ''
+    with connect() as connection:
+        connection.create_function('tr_fold', 1, fold, deterministic=True)
+        # Sayım ve sayfa, eşzamanlı yeni kayıtlarda da aynı veri görünümünden gelsin.
+        connection.execute('BEGIN')
+        total = connection.execute('SELECT COUNT(*) FROM queries' + where, parameters).fetchone()[0]
+        pages = max(1, math.ceil(total / page_size))
+        page = min(page, pages)
+        rows = connection.execute('''SELECT id,ts,question,client_ip,model,n_sources,total_ms,
+            retrieval_ms,generation_ms FROM queries''' + where + ' ORDER BY ts DESC,id DESC LIMIT ? OFFSET ?',
+            [*parameters, page_size, (page - 1) * page_size]).fetchall()
+        metering_since = connection.execute("SELECT value FROM monitor_meta WHERE key='metering_since'").fetchone()['value']
+        items = []
+        for row in rows:
+            item = dict(row)
+            item.update(_query_cost(connection, row['id'], row['ts'], metering_since))
+            if settings.monitor_show_query_details:
+                item['question'] = item['question'][:400]
+                item['feedback'] = _query_feedback(connection, row['id'])
+            else:
+                item.pop('question')
+                item.pop('client_ip')
+            items.append(item)
+    return {'items': items, 'total': total, 'page': page, 'page_size': page_size,
+            'pages': pages, 'details_enabled': settings.monitor_show_query_details}
 
 
 def query_detail(query_id: str) -> dict | None:
